@@ -3,13 +3,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Hermes](https://img.shields.io/badge/Hermes-v0.14.0%20%282026.5.16%29-9146FF)](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.5.16)
 [![Last updated](https://img.shields.io/badge/Last%20updated-2026--05--25-brightgreen)](./CHANGELOG.md)
-[![Parts](https://img.shields.io/badge/parts-24-blue)](#table-of-contents)
+[![Parts](https://img.shields.io/badge/parts-25-blue)](#table-of-contents)
 [![Skills](https://img.shields.io/badge/installable%20skills-13-blue)](./skills/)
-[![Configs](https://img.shields.io/badge/config%20templates-5-blue)](./templates/config/)
+[![Configs](https://img.shields.io/badge/config%20templates-6-blue)](./templates/config/)
 [![CI](https://github.com/OnlyTerp/hermes-optimization-guide/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-> **Current through Hermes Agent v0.14.0 (v2026.5.16)** · **24 parts, 13 installable guide skills, 5 opinionated configs, 4 reference architectures, one-command VPS bootstrap** · Updated for the Foundation release: PyPI installs, Grok OAuth + 1M context, `hermes proxy`, `x_search`, Teams end-to-end, LINE/SimpleX, `/handoff`, faster browser/CDP paths, native Windows beta, durable Kanban, `/goal`, Checkpoints v2, no-agent cron, Curator, plugins, and current May 2026 model routing
+> **Current through Hermes Agent v0.14.0 (v2026.5.16)** · **25 parts, 13 installable guide skills, 6 opinionated configs, 4 reference architectures, one-command VPS bootstrap + macOS bootstrap** · Updated for the Foundation release: PyPI installs, Grok OAuth + 1M context, `hermes proxy`, `x_search`, Teams end-to-end, LINE/SimpleX, `/handoff`, faster browser/CDP paths, native Windows beta, durable Kanban, `/goal`, Checkpoints v2, no-agent cron, Curator, plugins, and current May 2026 model routing
 >
 > Other languages: [中文](./README-zh.md) · [日本語](./README-ja.md)
 
@@ -41,12 +41,13 @@ Prefer a 5-minute local-only setup? → **[docs/quickstart.md](./docs/quickstart
 | Folder | What's in it |
 |---|---|
 | [`skills/`](./skills) | **13 installable `SKILL.md`** files. `ln -s` into `~/.hermes/skills/` and they're live. |
-| [`templates/config/`](./templates/config) | **5 opinionated `config.yaml`** — minimum, telegram-bot, production, cost-optimized, security-hardened. |
+| [`templates/config/`](./templates/config) | **6 opinionated `config.yaml`** — minimum, telegram-bot, production, cost-optimized, security-hardened, **macOS-pentester**. |
 | [`templates/compose/`](./templates/compose) | Self-hosted Langfuse v3 stack (ClickHouse + MinIO + Redis). |
 | [`templates/caddy/`](./templates/caddy) | Caddyfile reference (reverse proxy + auto TLS + HSTS). |
 | [`templates/systemd/`](./templates/systemd) | Hardened `hermes.service` + `hermes-dashboard.service`. |
 | [`templates/cron/`](./templates/cron) | Recommended production cron schedule. |
 | [`scripts/vps-bootstrap.sh`](./scripts/vps-bootstrap.sh) | One-command fresh VPS → production Hermes. |
+| [`scripts/macos-bootstrap.py`](./scripts/macos-bootstrap.py) | One-command macOS → optimized Hermes (uv tool + tuned config). |
 | [`diagrams/`](./diagrams) | 6 Mermaid diagrams (architecture, MCP flow, delegation, sandbox sync, observability, security layers). |
 | [`benchmarks/`](./benchmarks) | Reproducible cost + latency table across 12 models × 5 tasks. |
 | [`docs/wizard/`](./docs/wizard) | **Interactive config wizard** — 8 questions → ready-to-drop `config.yaml`. Runs in your browser. |
@@ -100,6 +101,9 @@ This guide grew to 24 parts because *Hermes grew*. Six sections (Parts 1–5 plu
 
 ### 🛡️ "I'm worried about prompt injection (you should be)"
 [Part 19: Security Playbook](./part19-security-playbook.md) — read this first if your agent reads any untrusted input (email, webhooks, Discord, public Telegram groups).
+
+### 🍎 "I'm on macOS (Apple Silicon)"
+[Part 24: macOS Setup](./part24-macos.md) — uv tool installs, launchctl, tuned config values. One-command setup: `python3 scripts/macos-bootstrap.py`.
 
 ---
 
